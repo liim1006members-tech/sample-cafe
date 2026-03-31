@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOMOREBI COFFEE | æ¨æ¼ãæ¥ã®ãããªã²ã¨ã¨ãã</title>
+<meta name="description" content="KOMOREBI COFFEEã¯ããã ããã®ã¹ãã·ã£ã«ãã£ã³ã¼ãã¼ã¨æä½ãã¹ã¤ã¼ãããå±ããããå±å¿å°ã®è¯ãã«ãã§ã§ãã">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #3a3226;
+  background: #faf8f5;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== Typography ===== */
+.serif { font-family: 'Cormorant Garamond', serif; }
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a08c6e;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  color: #3a3226;
+}
+.section-lead {
+  font-size: 15px;
+  color: #7a7062;
+  max-width: 560px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+}
+
+/* ===== Layout ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+section { padding: 100px 0; text-align: center; }
+
+/* ===== Navigation ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(160, 140, 110, 0.1);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 2px;
+  color: #3a3226;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px; letter-spacing: 1px; color: #7a7062;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: #a08c6e; transition: width 0.3s;
+}
+.nav-links a:hover { color: #3a3226; }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: #3a3226; transition: all 0.3s; }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; color: #fff;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(42, 36, 28, 0.15);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: rgba(42, 36, 28, 0.35);
+}
+.hero-content { position: relative; z-index: 2; padding: 0 24px; margin-bottom: 100px; }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; letter-spacing: 6px; text-transform: uppercase;
+  opacity: 0.8; margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 400; letter-spacing: 6px;
+  margin-bottom: 24px; line-height: 1.2;
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 2;
+  opacity: 0.85; max-width: 480px; margin: 0 auto 32px;
+}
+.hero-btn {
+  display: inline-block;
+  padding: 14px 48px;
+  border: 1px solid rgba(255,255,255,0.6);
+  font-size: 13px; letter-spacing: 2px;
+  color: #fff; transition: all 0.3s;
+}
+.hero-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #fff;
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-scroll span { font-size: 11px; letter-spacing: 2px; opacity: 0.6; }
+.hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.4); animation: scrollDown 2s infinite; }
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ===== Concept ===== */
+#concept { background: #faf8f5; }
+.concept-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center; text-align: left;
+}
+.concept-image {
+  aspect-ratio: 4/5; border-radius: 8px; overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80') center/cover no-repeat;
+  position: relative;
+}
+.concept-text .section-label { text-align: left; }
+.concept-text .section-title { text-align: left; font-size: 26px; }
+.concept-text p {
+  font-size: 14px; line-height: 2.2; color: #6a6052;
+  font-weight: 300;
+}
+.concept-text p + p { margin-top: 16px; }
+
+/* ===== Menu ===== */
+#menu { background: #f3efe8; }
+.menu-tabs {
+  display: flex; justify-content: center; gap: 24px; margin-bottom: 48px;
+}
+.menu-tab {
+  padding: 10px 28px; border: 1px solid #c4b396;
+  background: transparent; font-size: 13px; letter-spacing: 1px;
+  color: #7a7062; cursor: pointer; transition: all 0.3s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.menu-tab.active, .menu-tab:hover {
+  background: #3a3226; color: #fff; border-color: #3a3226;
+}
+.menu-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 24px; max-width: 800px; margin: 0 auto;
+}
+.menu-item {
+  background: #fff; border-radius: 8px; overflow: hidden;
+  text-align: left; transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.menu-item-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; }
+.menu-item-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.menu-item:hover .menu-item-img img { transform: scale(1.05); }
+.menu-item-body { padding: 20px 24px; }
+.menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.menu-item-name { font-size: 16px; font-weight: 500; }
+.menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #a08c6e; }
+.menu-item-desc { font-size: 13px; color: #9a8e7e; font-weight: 300; line-height: 1.8; }
+
+/* ===== Gallery ===== */
+#gallery { background: #faf8f5; padding: 100px 0 80px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery-item {
+  aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+  position: relative; cursor: pointer;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(42, 36, 28, 0);
+  transition: background 0.3s;
+}
+.gallery-item:hover::after { background: rgba(42, 36, 28, 0.2); }
+
+/* ===== Access ===== */
+#access { background: #3a3226; color: #e8e0d4; }
+#access .section-label { color: #c4b396; }
+#access .section-title { color: #f0ebe3; }
+.access-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; text-align: left; margin-top: 48px;
+}
+.access-map {
+  aspect-ratio: 4/3; border-radius: 8px; overflow: hidden;
+  background: #4a3e32;
+}
+.access-map span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; letter-spacing: 3px; color: rgba(255,255,255,0.3);
+}
+.access-info dl { margin-bottom: 0; }
+.access-info dt {
+  font-size: 12px; letter-spacing: 2px; color: #a08c6e;
+  text-transform: uppercase; margin-bottom: 6px; margin-top: 24px;
+}
+.access-info dt:first-child { margin-top: 0; }
+.access-info dd { font-size: 15px; color: #d4c5a9; font-weight: 300; line-height: 1.8; }
+
+/* ===== Contact ===== */
+#contact { background: #f3efe8; }
+.contact-form {
+  max-width: 560px; margin: 0 auto; text-align: left;
+}
+.form-group { margin-bottom: 24px; }
+.form-group label {
+  display: block; font-size: 12px; letter-spacing: 1px;
+  color: #7a7062; margin-bottom: 8px; font-weight: 500;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 14px 16px;
+  border: 1px solid #d4c5a9; border-radius: 4px;
+  background: #fff; font-size: 15px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #3a3226; transition: border-color 0.3s;
+  outline: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: #a08c6e;
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-submit {
+  display: inline-block; padding: 16px 56px;
+  background: #3a3226; color: #fff;
+  border: none; font-size: 14px; letter-spacing: 2px;
+  cursor: pointer; transition: background 0.3s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.form-submit:hover { background: #5c4a32; }
+
+/* ===== Footer ===== */
+footer {
+  background: #2a241c; color: #8a7e6e;
+  padding: 48px 0 32px; text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; letter-spacing: 3px;
+  color: #c4b396; margin-bottom: 16px;
+}
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; list-style: none; }
+.footer-links a { font-size: 12px; letter-spacing: 1px; color: #8a7e6e; transition: color 0.3s; }
+.footer-links a:hover { color: #c4b396; }
+.footer-copy { font-size: 11px; color: #5c5446; letter-spacing: 1px; }
+
+/* ===== Animations ===== */
+.fade-in {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 72px; left: 0; right: 0;
+    background: rgba(250, 248, 245, 0.98);
+    padding: 24px; gap: 20px;
+    border-bottom: 1px solid rgba(160, 140, 110, 0.1);
+  }
+  section { padding: 72px 0; }
+  .section-title { font-size: 22px; }
+  .concept-grid { grid-template-columns: 1fr; gap: 32px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .access-grid { grid-template-columns: 1fr; gap: 32px; }
+  .menu-tabs { flex-wrap: wrap; gap: 12px; }
+  .menu-tab { padding: 8px 20px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">KOMOREBI</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#access">ACCESS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-sub">Specialty Coffee & Sweets</p>
+    <h1>KOMOREBI<br>COFFEE</h1>
+    <p class="hero-desc">æ¨æ¼ãæ¥ã®ãããªç©ãããªæéã¨ã<br>ä¸å¯§ã«æ·¹ããä¸æ¯ããå±ããã¾ãã</p>
+    <a href="#menu" class="hero-btn">VIEW MENU</a>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- Concept -->
+<section id="concept">
+  <div class="container">
+    <div class="concept-grid">
+      <div class="concept-image"></div>
+      <div class="concept-text">
+        <p class="section-label">Concept</p>
+        <h2 class="section-title">æ¥å¸¸ã«ãå°ããªç¹å¥ãã</h2>
+        <p>KOMOREBI COFFEEã¯ã<br>å¿ããæ¯æ¥ã®ä¸­ã«ã»ã£ã¨æ¯ãã¤ãã<br>å ´æã§ããããã¨èãã¦ãã¾ãã</p>
+        <p>ä¸çåå°ããå³é¸ããã¹ãã·ã£ã«ãã£ã³ã¼ãã¼è±ãã<br>ä¸æ¯ãã¤ãã³ãããªããã§ä¸å¯§ã«ãæ·¼ããã¾ãã<br>è±ã®åæ§ãæå¤§éã«å¼ãåºãççã¨æ½åºã§ã<br>é¦ãé«ãä¸æ¯ããå±ããã¾ãã</p>
+        <p>åºåã¯å¤©ç¶æ¨ã¨ã°ãªã¼ã³ãåºèª¿ã¨ããã<br>æ¸©ãã¿ã®ããç©ºéã<br>çªããå·®ãè¾¼ãæãããªåã®ä¸­ã§ã<br>ãã£ããã¨ããæéããéãããã ããã</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <div class="container">
+    <p class="section-label">Menu</p>
+    <h2 class="section-title">ãã ããã®ã¡ãã¥ã¼</h2>
+    <p class="section-lead">å­£ç¯ãã¨ã«å¤ããã¹ãã·ã£ã«ãã£ã³ã¼ãã¼ã¨ã<br>ããã£ã·ã¨æä½ãã®ã¹ã¤ã¼ãããç¨æãã¦ãã¾ãã</p>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab(this, 'coffee')">COFFEE</button>
+      <button class="menu-tab" onclick="switchTab(this, 'sweets')">SWEETS</button>
+      <button class="menu-tab" onclick="switchTab(this, 'food')">FOOD</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Coffee (default) -->
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="ãã³ãããªããã³ã¼ãã¼"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-header">
+            <span class="menu-item-name">ãã³ãããªããã³ã¼ãã¼</span>
+            <span class="menu-item-price">&yen;550</span>
+          </div>
+          <p class="menu-item-desc">æ¬æ¥ã®è±ãããªã¹ã¿ãä¸æ¯ãã¤ä¸å¯§ã«ããªããã<br>è±ã®ç£å°ã¯é±æ¿ããã§ãã</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="ã«ãã§ã©ã"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-header">
+            <span class="menu-item-name">ã«ãã§ã©ã</span>
+            <span class="menu-item-price">&yen;600</span>
+          </div>
+          <p class="menu-item-desc">æ·±çãã¨ã¹ãã¬ãã½ã¨ã<br>åæµ·éç£ãã«ã¯ã®ã¾ããããªãã¼ã¢ãã¼ã</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt="å­£ç¯ã®ã¹ãã·ã£ã«ãã£"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-header">
+            <span class="menu-item-name">å­£ç¯ã®ã¹ãã·ã£ã«ãã£</span>
+            <span class="menu-item-price">&yen;700</span>
+          </div>
+          <p class="menu-item-desc">ççå£«ãå³é¸ããæ«ã®è±ãã<br>æé©ãªæ½åºæ¹æ³ã§ãæä¾ãã¾ãã</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="æ°´åºãã³ã¼ãã¼"></div>
+        <div class="menu-item-body">
+          <div class="menu-item-header">
+            <span class="menu-item-name">æ°´åºãã³ã¼ãã¼</span>
+            <span class="menu-item-price">&yen;600</span>
+          </div>
+          <p class="menu-item-desc">12æéããã¦ãã£ããæ½åºã<br>ãã£ããã¨ããçã¿ãç¹å¾´ã§ãã</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="container">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">åºåã®é°å²æ°</h2>
+    <p class="section-lead">å¤©ç¶æ¨ã®æ¸©ããã¨ã<br>ç©ããå·®ãè¾¼ãåãå¿å°ããç©ºéã§ãã</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="åºåã®æ§å­"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="ã³ã¼ãã¼"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="ã¹ã¤ã¼ã"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="ã³ã¼ãã¼è±"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="ç©ºé"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="ãã£ãã¼ã«"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Access -->
+<section id="access">
+  <div class="container">
+    <p class="section-label">Access</p>
+    <h2 class="section-title">åºèæå ±</h2>
+    <div class="access-grid">
+      <div class="access-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.169!2d139.7147!3d35.6702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188c9a557e0001%3A0x5c927d04c86b0f8e!2z5aSW6IuR5YmN6aeF!5e0!3m2!1sja!2sjp!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="access-info">
+        <dl>
+          <dt>Address</dt>
+          <dd>ã150-0001<br>æ±äº¬é½æ¸è°·åºç¥å®®å3-12-8<br>ã³ã¢ã¬ããã« 1F</dd>
+          <dt>Hours</dt>
+          <dd>æãéã8:00 - 20:00<br>åæ¥ç¥ã9:00 - 19:00<br>å®ä¼æ¥ãæ¯é±æ°´ææ¥</dd>
+          <dt>Access</dt>
+          <dd>æ±äº¬ã¡ãã­éåº§ç·ãå¤èåãé§<br>3çªåºå£ããå¾æ­©5å</dd>
+          <dt>Tel</dt>
+          <dd>03-1234-5678</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">ãåãåãã</h2>
+    <p class="section-lead">ãäºç´ã»è²¸åã®ãç¸è«ãªã©ã<br>ãæ°è»½ã«ãåãåãããã ããã</p>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('éä¿¡ãããã¨ããããã¾ããï¼ãã¢ï¼');">
+      <div class="form-group">
+        <label>ãåå</label>
+        <input type="text" placeholder="å±±ç° å¤ªé">
+      </div>
+      <div class="form-group">
+        <label>ã¡ã¼ã«ã¢ãã¬ã¹</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>ãåãåããç¨®å¥</label>
+        <select>
+          <option value="">é¸æãã¦ãã ãã</option>
+          <option>ãäºç´ã«ã¤ãã¦</option>
+          <option>è²¸åã®ãç¸è«</option>
+          <option>ã¡ãã¥ã¼ã«ã¤ãã¦</option>
+          <option>ãã®ä»</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ã¡ãã»ã¼ã¸</label>
+        <textarea placeholder="ãåãåããåå®¹ããè¨å¥ãã ãã"></textarea>
+      </div>
+      <button type="submit" class="form-submit">éä¿¡ãã</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="footer-logo">KOMOREBI COFFEE</p>
+    <ul class="footer-links">
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#access">ACCESS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 KOMOREBI COFFEE. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu toggle
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Menu tab switching
+const menuData = {
+  coffee: [
+    { name: 'ãã³ãããªããã³ã¼ãã¼', price: 'Â¥550', desc: 'æ¬æ¥ã®è±ãããªã¹ã¿ãä¸æ¯ãã¤ä¸å¯§ã«ããªããã<br>è±ã®ç£å°ã¯é±æ¿ããã§ãã', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80' },
+    { name: 'ã«ãã§ã©ã', price: 'Â¥600', desc: 'æ·±çãã¨ã¹ãã¬ãã½ã¨ã<br>åæµ·éç£ãã«ã¯ã®ã¾ããããªãã¼ã¢ãã¼ã', img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80' },
+    { name: 'å­£ç¯ã®ã¹ãã·ã£ã«ãã£', price: 'Â¥700', desc: 'ççå£«ãå³é¸ããæ¬ã®è±ãã<br>æé©ãªæ½åºæ¹æ³ã§ãæä¾ãã¾ãã', img: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80' },
+    { name: 'æ°´åºãã³ã¼ãã¼', price: 'Â¥600', desc: '12æéããã¦ãã£ããæ½åºã<br>ãã£ããã¨ããçã¿ãç¹å¾´ã§ãã', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80' }
+  ],
+  sweets: [
+    { name: 'ãã¹ã¯ãã¼ãºã±ã¼ã­', price: 'Â¥580', desc: 'å¤ã¯ãããããä¸­ã¯ã¨ããã<br>æ¯ææä½ãã®çæ¿ã¹ã¤ã¼ãã§ãã', img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80' },
+    { name: 'å­£ç¯ã®ã¿ã«ã', price: 'Â¥620', desc: 'æ¬ã®ãã«ã¼ãããã£ã·ãä½¿ã£ãã<br>ããã£ã·ã¨èªæ¢ã®ä¸åã', img: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=400&q=80' },
+    { name: 'ãã£ã©ãã¹', price: 'Â¥550', desc: 'ãã¹ã«ã«ãã¼ãã¨ã¨ã¹ãã¬ãã½ã®<br>è´æ²¢ãªå¤§äººã®ãã¶ã¼ãã', img: 'https://images.unsplash.com/photo-1542124948-dc391252a940?w=400&q=80' },
+    { name: 'ã¹ã³ã¼ã³', price: 'Â¥380', desc: 'ãã£ããç¼ãä¸ããã¹ã³ã¼ã³ã<br>ã¯ã­ãããã¯ãªã¼ã ä»ãã', img: 'https://images.unsplash.com/photo-1654969099487-90551e2d81be?w=400&q=80' }
+  ],
+  food: [
+    { name: 'ã¢ãã«ããã¼ã¹ã', price: 'Â¥880', desc: 'èªå®¶è£½ãã³ã«ãã¢ãã«ãã»<br>ãã¼ããã¨ãã°ã»ãã¼ã³ã³ãè´æ²¢ã«ã', img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=80' },
+    { name: 'æ¬æ¥ã®ã­ãã·ã¥', price: 'Â¥780', desc: 'å­£ç¯ã®éèããã£ã·ãä½¿ã£ãã<br>ãµã¯ãµã¯ã®ã­ãã·ã¥ããµã©ãä»ãã', img: 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=400&q=80' },
+    { name: 'ã¯ã­ãã¯ã ãã·ã¥', price: 'Â¥820', desc: 'ã°ãªã¥ã¤ã¨ã¼ã«ãã¼ãºã¨ãã ã®ã<br>ãã©ã³ã¹é¢¨ããããµã³ãã', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80' },
+    { name: 'ã°ã©ãã¼ã©ãã¦ã«', price: 'Â¥720', desc: 'èªå®¶è£½ã°ã©ãã¼ã©ã«ã<br>ã¨ã¼ã°ã«ãã¨å­£ç¯ã®ãã«ã¼ããæ·»ãã¦ã', img: 'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&q=80' }
+  ]
+};
+
+function switchTab(btn, category) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = menuData[category].map(item => `
+    <div class="menu-item">
+      <div class="menu-item-img"><img src="${item.img}" alt="${item.name}"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-header">
+          <span class="menu-item-name">${item.name}</span>
+          <span class="menu-item-price">${item.price}</span>
+        </div>
+        <p class="menu-item-desc">${item.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('section > .container, .hero-content').forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
